@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.nav-link {
+  margin-left: 40px;
+}
+
+.footer a {
+  text-decoration: none;
+  color: #424242;
+}
+
+.footer a:hover {
+  color: #387ed1;
+}
+
+.intro a{
+  text-decoration: none;
+  padding: 0px 3px;
+}
+
+#supportHero {
+  background-color: rgb(56, 126, 209);
+  color: white;
+  padding-bottom: 55px;
+}
+
+#supportHero a {
+  color: white;
+}
+
+#supportWrapper {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding-top: 40px;
+
+  width: 70%;
+}
+
+#supportWrapper h4 {
+  margin: 0;
+}
+
+#supportWrapper a {
+  margin-top: 2px;
+}
+
+#supportContent {
+  width: 70%;
+  margin: 60px auto 0;
+}
+
+#supportContent h1 {
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+#supportHero input {
+  padding: 20px;
+  width: 90%;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+}
+
+#quickLinks {
+  margin-top: 15px;
+}
+
+#quickLinks a {
+  margin-right: 25px;
+  font-size: 14px;
+}
+
+#featured {
+  padding-left: 50px;
+}
+
+#featured h1 {
+  margin-top: 0;
+}
+
+#featured ol {
+  padding-left: 30px;
+}
+
+#featured li {
+  margin-bottom: 15px;
+}
+
+#featured a {
+  font-size: 14px;
+}
+
+
