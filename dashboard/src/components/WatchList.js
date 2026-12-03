@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import GeneralContext from "./GeneralContext";
+import React, { useState, useContext } from "react";
 
 import { Tooltip, Grow } from '@mui/material';
 
 import { BarChartOutlined, KeyboardArrowDown, KeyboardArrowUp, MoreHoriz } from "@mui/icons-material";
 
 import { watchlist } from "../data/data";
+
 
 const WatchList = () => {
   return (
@@ -47,13 +49,13 @@ const WatchListItem = ({stock}) => {
 
   return (
     <li onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-      <div className="item">
+      <div className="item"> 
         <p className={stock.isDown ? "down" : "up"}>{stock.name}</p>
         <div className="itemInfo">
           <span className="percent">{stock.percent}</span>
           {stock.isDown ? (
             <KeyboardArrowDown className="down" />
-          ) : <KeyboardArrowUp className="up" />}
+          ) : <KeyboardArrowUp  className="up" />}
         </div>
         <span className="price">{stock.price}</span>
       </div>
@@ -62,7 +64,13 @@ const WatchListItem = ({stock}) => {
   );
 };
 
-const WatchListActions = ({uid}) => {
+const WatchListActions = ({ uid }) => {
+  const { openBuyWindow } = useContext(GeneralContext);
+
+  const handleBuyClick = () => {
+    openBuyWindow(uid);
+  };
+
   return(
     <span className="actions">
       <span>
@@ -70,9 +78,9 @@ const WatchListActions = ({uid}) => {
         title="Buy (B)" 
         placement="top" 
         arrow
-        TransitionComponent={Grow}
+        slots={{ transition: Grow }}
         >
-            <button className="buy">Buy</button>
+            <button type="button" className="buy" onClick={handleBuyClick}>Buy</button>
         </Tooltip>
         <Tooltip 
         title="Sell (S)" 
@@ -100,5 +108,5 @@ const WatchListActions = ({uid}) => {
         </Tooltip>
       </span>
     </span>
-  )
-}
+  );
+};

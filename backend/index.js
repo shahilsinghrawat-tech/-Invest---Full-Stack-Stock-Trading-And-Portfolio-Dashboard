@@ -1,5 +1,7 @@
 require('dotenv').config({ quiet: true });
 
+const cookieParser = require("cookie-parser");
+const bcrypt = require("bcryptjs");
 const express = require("express");
 const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
@@ -8,13 +10,34 @@ const cors = require('cors');
 const { HoldingsModel } = require('./model/HoldingsModel');
 const { PositionsModel } = require('./model/PositionsModel');
 const { OrdersModel } = require('./model/OrdersModel');
+const { UserModel } = require("./model/UserModel");
+const { createSecretToken } = require("./util/SecretToken");
+const { userVerification, authorizeRoles } = require("./middleware/authMiddleware");
+
+const isProduction = process.env.NODE_ENV === "production";
+const allowedOrigins = [
+    "http://localhost:3000",
+    process.env.FRONTEND_URL,
+].filter(Boolean);
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true,
+})
+);
+
+app.use(cookieParser());
+app.use(express.json());
 app.use(bodyParser.json());
 
 // app.get("/addHoldings", async (req, res) => {
@@ -186,36 +209,163 @@ app.use(bodyParser.json());
 //     res.send("Done!");
 // });
 
-app.get('/allHoldings', async(req, res) => {
+const cookieOptions = {
+    httpOnly: true,
+    sameSite: isProduction ? "none" : "lax",
+    secure: isProduction,
+    maxAge: 3 * 24 * 60 * 60 * 1000,
+};
+
+app.post("/signup", async (req, res) => {
+    try {
+        const { email, password, username, createdAt } = req.body;
+        const existingUser = await UserModel.findOne({ email });
+
+        if(existingUser) {
+            return res.status(400).json({ messsage: "Use already exists" });
+        }
+
+        const user = await UserModel.create({ email, password, username, createdAt });
+        const token = createSecretToken(user._id);
+    
+        res.cookie("token", token, cookieOptions);
+        res.status(201).json({
+            message: "User signed up successfully",
+            success: true,
+            user: { id: user._id, email: user.email, username: user.username, role: user.role },
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "SignUp failed" });
+    }
+});
+
+app.post("/login", async (req, res) => {
+    try{
+        const { email, password } = req.body;
+        if(!email || !password) {
+            return res.status(400).json({ message: "All fields are required" });
+        }
+
+        const user = await UserModel.findOne({ email });
+        if(!user){
+            return res.status(401).json({ message: "Incorrect email or password" });
+        }
+
+        const isMatch = await bcrypt.compare(password, user.password);
+        if(!isMatch) {
+            return res.status(401).json({ message: "Incorrect email or password" });
+        }
+
+        const token = createSecretToken(user._id);
+        res.cookie("token", token, cookieOptions);
+
+        res.status(200).json({
+            message: "User logged in successfully",
+            success: true,
+            user: { id: user._id, email: user.email, username: user.username, role: user.role},
+        });
+    }catch(error) {
+        console.error(error);
+        res.status(500).json({ message: "Login failed" });
+    }
+});
+
+app.post("/logout", (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        sameSite: isProduction ? "none" : "lax",
+        secure: isProduction,
+    });
+    res.status(200).json({ message: "Logged out" });
+});
+
+app.get("/verify", userVerification, (req, res) => {
+    res.status(200).json({ status: true, user: req.user });
+});
+
+app.get('/allHoldings', userVerification, async (req, res) => {
     let allHoldings = await HoldingsModel.find({});
     res.json(allHoldings);
 });
 
-app.get('/allPositions', async(req, res) => {
+
+
+app.get('/allPositions', userVerification, async (req, res) => {
     let allPositions = await PositionsModel.find({});
     res.json(allPositions);
 });
 
-app.post("/newOrder", async (req, res) => {
+app.get("/allOrders", userVerification, async (req, res) => {
     try {
-        let newOrder = new OrdersModel({
-            name: req.body.name,
-            qty: req.body.qty,
-            price: req.body.price,
-            mode: req.body.mode,
+        const allOrders = await OrdersModel.find({});
+        res.json(allOrders);
+    } catch (error) {
+        console.error("Error fetching orders:", error);
+        res.status(500).send("Error fetching orders");
+    }
+});
+
+app.post("/newOrder", userVerification, async  (req, res) => {
+    // console.log("NEW ORDER HIT:", req.body)
+    try {
+        const name = String(req.body.name || "").trim().toUpperCase();
+        const qty = Number(req.body.qty);
+        const price = Number(req.body.price);
+        const mode = req.body.mode;
+
+        const newOrder = new OrdersModel({
+            name,
+            qty,
+            price,
+            mode,
         });
 
         await newOrder.save();
 
-        res.send("Order saved");
+        if (mode === "BUY") {
+            const existingHolding = await HoldingsModel.findOne({ name });
+            console.log("Existing holding:", existingHolding);
+
+            if (existingHolding) {
+                const oldQty = Number(existingHolding.qty) || 0;
+                const oldAvg = Number(existingHolding.avg) || 0;
+                const totalQty = oldQty + Number(qty);
+                const newAvg = (oldAvg * oldQty + price * qty) / totalQty;
+
+                existingHolding.qty = totalQty;
+                existingHolding.avg = Number(newAvg.toFixed(2));
+                existingHolding.price = Number(price);
+                await existingHolding.save();
+            } else {
+                const newHolding = new HoldingsModel({
+                    name,
+                    qty,
+                    avg: price,
+                    price,
+                    net: "0.00%",
+                    day: "0.00%",
+                });
+                await newHolding.save();
+            }
+        }
+
+        res.status(200).send("Order saved");
     } catch (error) {
         console.log(error);
         res.status(500).send("Error saving order");
     }
 });
 
-app.listen(PORT, () => {
-    console.log("App started");
-    mongoose.connect(uri);
-    console.log("DB connected");
-});
+
+
+mongoose
+    .connect(uri)
+    .then(() => {
+        console.log("DB connected");
+        app.listen(PORT, () => {
+            console.log(`App started on port ${PORT}`);
+        });
+    }).catch((err) => {
+        console.log("DB connection error:", err);
+    });

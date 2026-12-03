@@ -201,10 +201,6 @@
     outline: none;
   }
   
-  .inputs fieldset input:focus {
-    outline: none;
-  }
-  
   .inputs fieldset input:disabled {
     cursor: not-allowed;
     background-color: transparent;

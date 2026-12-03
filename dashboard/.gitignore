@@ -2,8 +2,10 @@
 
 # dependencies
 /node_modules
-/.pnp
-.pnp.js
+node_modules/
+backend/node_modules/
+dashboard/node_modules/
+frontend/node_modules/
 
 # testing
 /coverage
@@ -21,3 +23,14 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Build outputs & logs
+build/
+dist/
+*.log
+
+# Environment variables
+.env
+backend/.env
+dashboard/.env
+frontend/.env
