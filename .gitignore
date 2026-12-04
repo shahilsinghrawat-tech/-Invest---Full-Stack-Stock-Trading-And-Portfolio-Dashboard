@@ -7,3 +7,7 @@ frontend/node_modules/
 backend/.env
 dashboard/.env
 frontend/.env
+
+build/
+dist/
+*.log

@@ -25,6 +25,7 @@ const BuyActionWindow = ({ uid }) => {
     });
     closeBuyWindow();
   } catch(err) {
+    
     console.error("failed to place order:", err);
   }
 };

@@ -468,8 +468,12 @@ hr {
   margin-top: 2%;
 }
 
-.row .col:last-child h5 {
+.row .col:last-child h5.profit {
   color: rgb(72, 194, 55);
+}
+
+.row .col:last-child h5.loss {
+  color: rgb(250, 118, 78);
 }
 
 /* sudo selector */
@@ -536,7 +540,6 @@ hr {
 
 .data .first small {
   font-size: 0.8rem;
-  color: rgb(72, 194, 55);
 }
 
 .data .first .profit {
@@ -840,4 +843,14 @@ hr {
 
 .action:hover {
   background-color: rgb(212, 212, 212);
+}
+
+.data .first .profit,
+.data .first small.profit {
+  color: rgb(72, 194, 55);
+}
+
+.data .first .loss,
+.data .first small.loss {
+  color: rgb(250, 118, 78);
 }
