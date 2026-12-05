@@ -205,12 +205,12 @@ app.use(bodyParser.json());
 //     res.send("Done!");
 // });
 
-res.cookie("token", token, {
-  httpOnly: true,
-  sameSite: isProduction ? "none" : "lax",
-  secure: isProduction,
-  maxAge: 7 * 24 * 60 * 60 * 1000,
-});
+const cookieOptions = {
+    httpOnly: true,
+    sameSite: isProduction ? "none" : "lax",
+    secure: isProduction,
+    maxAge: 3 * 24 * 60 * 60 * 1000,
+};
 
 app.post("/signup", async (req, res) => {
     try {
