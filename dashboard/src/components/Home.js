@@ -4,6 +4,8 @@ import Dashboard from "./Dashboard";
 import TopBar from "./TopBar";
 import Login  from "./Login";
 
+const FRONTEND_SIGNUP_URL =
+  process.env.REACT_APP_FRONTEND_URL || "http://localhost:3001/signup";
  
 const Home = () => {
   const [user, setUser] = useState(null);
@@ -11,10 +13,13 @@ const Home = () => {
 
   useEffect(() => {
     let active = true;
-    api.get("/verify")  
+    api
+      .get("/verify")
       .then((res) => {
-        if(active && res.data?.status) {
+        if (active && res.data?.status && res.data?.user) {
           setUser(res.data.user);
+        } else if (active) {
+          setUser(null);
         }
       })
       .catch(() => {
@@ -29,26 +34,31 @@ const Home = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!checkingAuth && !user) {
+      window.location.replace(FRONTEND_SIGNUP_URL);
+    }
+  }, [checkingAuth, user]);
+
   const handleLogout = async () => {
     try {
       await api.post("/logout");
+    } catch (err) {
+      console.error("Logout failed:", err);
     } finally {
       setUser(null);
+      window.location.replace(FRONTEND_SIGNUP_URL);
     }
   };
 
-  if (checkingAuth) {
+  if (checkingAuth || !user) {
     return <div style={{ padding: 24 }}>Checking session...</div>;
-  }
-
-  if(!user) {
-    return <Login onAuthSuccess={(loggedInUser) => setUser(loggedInUser)} />;
   }
 
   return (
     <>
-      <TopBar user={user} onLogout={handleLogout}/>
-      <Dashboard user={user}/>
+      <TopBar user={user} onLogout={handleLogout} />
+      <Dashboard user={user} />
     </>
   );
 };

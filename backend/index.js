@@ -15,25 +15,21 @@ const { createSecretToken } = require("./util/SecretToken");
 const { userVerification, authorizeRoles } = require("./middleware/authMiddleware");
 
 const isProduction = process.env.NODE_ENV === "production";
-const allowedOrigins = [
-    "http://localhost:3000",
-    process.env.FRONTEND_URL,
-].filter(Boolean);
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors({
-    origin: (origin, callback) => {
-        if (!origin || allowedOrigins.includes(origin)) {
-            return callback(null, true);
-        }
-        return callback(new Error("Not allowed by CORS"));
-    },
+const allowedOrigins = ["http://localhost:3000", "http://localhost:3001"];
+
+
+app.use(
+  cors({
+    origin: ["http://localhost:3000", "http://localhost:3001"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
-})
+  })
 );
 
 app.use(cookieParser());
@@ -221,13 +217,13 @@ app.post("/signup", async (req, res) => {
         const { email, password, username, createdAt } = req.body;
         const existingUser = await UserModel.findOne({ email });
 
-        if(existingUser) {
+        if (existingUser) {
             return res.status(400).json({ messsage: "Use already exists" });
         }
 
         const user = await UserModel.create({ email, password, username, createdAt });
         const token = createSecretToken(user._id);
-    
+
         res.cookie("token", token, cookieOptions);
         res.status(201).json({
             message: "User signed up successfully",
@@ -241,19 +237,19 @@ app.post("/signup", async (req, res) => {
 });
 
 app.post("/login", async (req, res) => {
-    try{
+    try {
         const { email, password } = req.body;
-        if(!email || !password) {
+        if (!email || !password) {
             return res.status(400).json({ message: "All fields are required" });
         }
 
         const user = await UserModel.findOne({ email });
-        if(!user){
+        if (!user) {
             return res.status(401).json({ message: "Incorrect email or password" });
         }
 
         const isMatch = await bcrypt.compare(password, user.password);
-        if(!isMatch) {
+        if (!isMatch) {
             return res.status(401).json({ message: "Incorrect email or password" });
         }
 
@@ -263,9 +259,9 @@ app.post("/login", async (req, res) => {
         res.status(200).json({
             message: "User logged in successfully",
             success: true,
-            user: { id: user._id, email: user.email, username: user.username, role: user.role},
+            user: { id: user._id, email: user.email, username: user.username, role: user.role },
         });
-    }catch(error) {
+    } catch (error) {
         console.error(error);
         res.status(500).json({ message: "Login failed" });
     }
@@ -306,7 +302,7 @@ app.get("/allOrders", userVerification, async (req, res) => {
     }
 });
 
-app.post("/newOrder", userVerification, async  (req, res) => {
+app.post("/newOrder", userVerification, async (req, res) => {
     // console.log("NEW ORDER HIT:", req.body)
     try {
         const name = String(req.body.name || "").trim().toUpperCase();

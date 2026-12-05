@@ -10,7 +10,7 @@ function Awards() {
 
                 <div className='col-lg-6 col-sm-12 p-5'>
                     <h1>Largest stock broker in India</h1>
-                    <p>2+ million Zerodha clients contribute to over 15% of all retail order volumes in India daily by trading and investing in:</p>
+                    <p>2+ million Invest clients contribute to over 15% of all retail order volumes in India daily by trading and investing in:</p>
                     <div className='row'>
                         <div className='col-6 p-4 mt-3'>
                             <ul>

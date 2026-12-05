@@ -4,11 +4,11 @@ function Universe() {
         return (
                 <div className='container mt-5 p-5'>
                         <div className='row text-center'>
-                                <h2>The Zerodha Universe</h2>
+                                <h2>The Invest Universe</h2>
                                 <p>Extend your trading and investment experience even further with our partner platforms</p>
 
                                 <div className='col-4 p-3 mt-5'>
-                                        <img src="media/images/zerodhaFundhouse.png" height="40" />
+                                        <img src="media/images/InvestFundhouse.png" height="40" />
                                         <p className='small text-muted m-2'>An asset management company focused on creating simple and transparent index funds, helping people invest easily and save for their financial goals.</p>
                                 </div>
                                 <div className='col-4 p-3 mt-5'>

@@ -22,7 +22,7 @@ function ProductsPage() {
             <RightSection 
                 imageURL="/media/images/console.png" 
                 productName="Console"
-                productDescription="The central dashboard for your Zerodha account. Gain insights into your trades and investments with in-depth reports and visualisations." 
+                productDescription="The central dashboard for your Invest account. Gain insights into your trades and investments with in-depth reports and visualisations." 
                 learnMore=""
             />
 
@@ -53,7 +53,7 @@ function ProductsPage() {
                 appStore=""
             />
 
-            <p className='text-center mt-5 mb-5'>Want to know more about our technology stack? Check out the Zerodha.tech blog.</p>
+            <p className='text-center mt-5 mb-5'>Want to know more about our technology stack? Check out the Invest.tech blog.</p>
             
             <Universe />
         </>

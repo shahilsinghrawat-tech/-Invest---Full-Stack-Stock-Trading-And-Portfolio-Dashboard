@@ -33,11 +33,11 @@ function CreateTicket() {
           </a>
           <br />
           <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
-            Charges at Zerodha
+            Charges at Invest
           </a>
           <br />
           <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
-            Zerodha IDFC FIRST Bank 3-in-1 Account
+            Invest IDFC FIRST Bank 3-in-1 Account
           </a>
           <br />
           <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
@@ -49,7 +49,7 @@ function CreateTicket() {
         <div className="col-4 p-5 mt-2 mb-2">
           <h4>
             <i className="fa fa-user" aria-hidden="true"></i>{" "}
-            Your Zerodha Account
+            Your Invest Account
           </h4>
 
           <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
@@ -77,7 +77,7 @@ function CreateTicket() {
         <div className="col-4 p-5 mt-2 mb-2">
           <h4>
             <i className="fa fa-bar-chart" aria-hidden="true"></i>{" "}
-            Your Zerodha Account
+            Your Invest Account
           </h4>
 
           <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>

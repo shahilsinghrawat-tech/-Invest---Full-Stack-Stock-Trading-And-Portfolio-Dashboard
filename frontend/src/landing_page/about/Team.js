@@ -18,7 +18,7 @@ function Team() {
 
                 <div className='col-6 p-5 mt-4 intro'>
                     <p>
-                        Nithin bootstrapped and founded Zerodha in 2010 to overcome the hurdles he faced during his decade long stint as a trader. Today, Zerodha has changed the landscape of the Indian broking industry.
+                        Nithin bootstrapped and founded Invest in 2010 to overcome the hurdles he faced during his decade long stint as a trader. Today, Invest has changed the landscape of the Indian broking industry.
                     </p>
 
                     <p>

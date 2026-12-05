@@ -7,7 +7,7 @@ function Price() {
                 <div className='col-4'>
                     <h3 className='mb-3'>Unbeatable pricing</h3>
                     <p className='text-muted'>We pioneered the concept of discount broking and price transparency in India. Flat fees and no hidden charges.</p>
-                    <a href='' style={{ textDecoration: "none" }}>Try Kite demo<i class="fa-solid fa-arrow-right m-1"></i></a>
+                    <a href='' style={{ textDecoration: "none" }}>Try Kite demo<i className="fa-solid fa-arrow-right m-1"></i></a>
                 </div>
                 <div className='col-2'></div>
                 <div className='col-6'>
