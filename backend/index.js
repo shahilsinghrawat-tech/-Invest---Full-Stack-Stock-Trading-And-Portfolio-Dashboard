@@ -14,19 +14,24 @@ const { UserModel } = require("./model/UserModel");
 const { createSecretToken } = require("./util/SecretToken");
 const { userVerification, authorizeRoles } = require("./middleware/authMiddleware");
 
-const isProduction = process.env.NODE_ENV === "production";
+const isProduction = process.env.NODE_ENV === "production" || Boolean(process.env.RENDER);
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL;
 
 const app = express();
 
-const allowedOrigins = ["http://localhost:3000", "http://localhost:3001"];
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://localhost:3001",
+  "https://invest-frontend-e1es.onrender.com",
+  "https://invest-dashboard-ic0i.onrender.com",
+];
 
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:3001"],
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
