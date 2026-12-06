@@ -210,6 +210,7 @@ app.use(bodyParser.json());
 //     res.send("Done!");
 // });
 
+app.set("trust proxy", 1);
 const cookieOptions = {
     httpOnly: true,
     sameSite: isProduction ? "none" : "lax",
